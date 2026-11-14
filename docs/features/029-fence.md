@@ -142,7 +142,7 @@ curl -s 127.0.0.1:5050/api/fence
 # fences 0 · about null · writable true · dir ~/personal/garden/niwa-vault/content/fence
 # standing 20 · with a reason 17 · dated 20 · oldest 2026-04-20
 curl -s '127.0.0.1:5050/api/fence?id=feedback_no_sounds'
-# about: No sounds, ever · since 2026-09-20 · mine true · why "startle response, not mild annoyance — …"
+# about: No sounds, ever · since 2026-09-20 · mine true · why "…"
 
 NIWA_MODE=public npx next build          # in a scratch worktree carrying the change
 # compiles; ○ /fence · ƒ /api/fence among the routes

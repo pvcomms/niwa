@@ -59,7 +59,7 @@ as one voice with the silences kept as silence, because the pauses are the pract
   lines, in the voice if there is one), _×_.
 - **The desk's reading.** _2 sittings, 20 minutes in all · 2 this week, 2 this month · the
   last yesterday · held: Nadia ×2, Tomas ×2 … · 1 held only once · the difficult one held in
-  1 of 2 · 6 pods with 5 beings · 4 wishes, 10 truths, 3 facts in the practice_; _no
+  1 of 2 · 6 pods with 5 beings · 4 wishes, 10 truths, 2 facts in the practice_; _no
   sittings yet_; _the difficult one not yet held_ as a fact. _What the wish holds to_: nothing
   has to be felt; the difficult ring only as far as you can hold it; a truth is never a claim
   about anyone; the desk counts and never says whether you are kind.
@@ -69,7 +69,7 @@ as one voice with the silences kept as silence, because the pauses are the pract
   said, one line per paragraph with its silence, `## truths`, `## facts`, `## said`),
   `sittings/<slug>.wav` beside a voiced sitting, and the three lists.
 - **The specimen.** Under `NIWA_MODE` the route serves Specimen A's pods (Nadia, Tomas, the
-  junior, the man at the kiosk, the client who shouted), three facts and two sittings,
+  junior, the man at the kiosk, the client who shouted), two facts and two sittings,
   read-only; a sitting runs in the browser and is let go; there is no voice.
 - **The speech server, the other way.** `lib/speech.ts` gains `speak`: one line to
   `/v1/audio/speech` with the `kokoro` model and the `af_heart` voice at speed 0.85, a 16-bit

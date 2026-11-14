@@ -101,7 +101,6 @@ export const SPECIMEN_PODS: Pod[] = [
 export const SPECIMEN_FACTS = [
   "You value craft, candour, curiosity, care and quiet, by your own bearing.",
   "You hold to this, chosen 2026-09-23: I ask before I argue.",
-  "You are hypersensitive to noise, and you are allowed to want quiet.",
 ];
 
 const specimenSitting = (

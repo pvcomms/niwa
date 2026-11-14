@@ -134,7 +134,7 @@ test("the tally counts sittings, the run and who was held; the readings never gr
   assert.equal(r[3], "the difficult one held in 1 of 2");
   assert.equal(
     r[4],
-    "6 pods with 5 beings · 4 wishes, 10 truths, 3 facts in the practice",
+    "6 pods with 5 beings · 4 wishes, 10 truths, 2 facts in the practice",
   );
   for (const s of r) assert.doesNotMatch(s, VERDICT);
   const empty = readings(

@@ -75,10 +75,10 @@ const node = (
 
 test("the record's reason is the paragraph after **Why:**, links unwrapped", () => {
   const body =
-    "Audio cues startle him.\n\n**Why:** startle response, not mild annoyance — consistent with his noise hypersensitivity ([[user_sensory_needs]]). The chime was [[feedback_hooks|a hook]] once, and `afplay` ran on **every** stop.\n\n**How to apply:** never add afplay.";
+    "Keep the gate shut.\n\n**Why:** the sheep got out, not the wind — the latch had failed ([[note_on_latches]]). The gate was [[feedback_fields|a hurdle]] once, and `baler twine` held it on **every** side.\n\n**How to apply:** shut the gate.";
   assert.equal(
     whyOf(body),
-    "startle response, not mild annoyance — consistent with his noise hypersensitivity. The chime was a hook once, and afplay ran on every stop.",
+    "the sheep got out, not the wind — the latch had failed. The gate was a hurdle once, and baler twine held it on every side.",
   );
   assert.equal(whyOf("**Why**: a reason.\n**How to apply:** b"), "a reason.");
   assert.equal(whyOf("No reason given here."), "");
