@@ -35,6 +35,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   sieves: S[];
@@ -1665,10 +1666,12 @@ export default function Sieve() {
                 {kept && open
                   ? payload?.dir
                     ? `kept as ${open.slug}.md in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
-                    : "fiction, like the rest of the specimen"
+                    : NO_FOLDER
                   : payload?.dir
                     ? `kept questions go to ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
-                    : "a deployed garden keeps nothing"}
+                    : LITE
+                      ? NO_FOLDER
+                      : "a deployed garden keeps nothing"}
               </p>
             </section>
           </aside>

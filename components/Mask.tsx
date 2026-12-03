@@ -28,6 +28,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   masks: M[];
@@ -467,7 +468,7 @@ export default function Mask() {
                   after the ideological Turing test — turned inward: nothing here judges whether you pass
                 </p>
                 <p className="meta mt-4" style={{ color: "var(--faint)", textTransform: "none" }}>
-                  {payload?.dir ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}` : payload ? "fiction, like the rest of the specimen" : ""}
+                  {payload?.dir ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}` : payload ? NO_FOLDER : ""}
                 </p>
               </section>
             </aside>
@@ -719,16 +720,18 @@ export default function Mask() {
                       </Chip>
                     </div>
                     <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <Chip onClick={() => void askModel()} disabled={asking || !open.otherCase.trim()} accent={!asking}>
-                        {asking ? "reading…" : "ask an adherent"}
-                      </Chip>
+                      {!LITE && (
+                        <Chip onClick={() => void askModel()} disabled={asking || !open.otherCase.trim()} accent={!asking}>
+                          {asking ? "reading…" : "ask an adherent"}
+                        </Chip>
+                      )}
                       {nProposed > 0 && (
                         <>
                           <Chip onClick={() => keepNow(keepAll(open, true))}>keep all {nProposed}</Chip>
                           <Chip onClick={() => keepNow(keepAll(open, false))}>drop all</Chip>
                         </>
                       )}
-                      <span className="hand text-[14.5px] leading-[1.3]" style={{ color: "var(--faint)" }}>
+                      <span hidden={LITE} className="hand text-[14.5px] leading-[1.3]" style={{ color: "var(--faint)" }}>
                         {asking
                           ? `the model on this machine (${payload?.model ?? "local"}) is reading the mask as one of them`
                           : said ?? "the model on this machine reads the mask as an adherent — what they would never say, what you left out — never whether you pass"}
@@ -919,7 +922,7 @@ export default function Mask() {
                   </div>
                 )}
                 <p className="meta mt-4" style={{ color: "var(--faint)", textTransform: "none" }}>
-                  {payload?.dir ? `kept as ${open.slug || "…"}.md in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}` : "fiction, like the rest of the specimen"}
+                  {payload?.dir ? `kept as ${open.slug || "…"}.md in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}` : NO_FOLDER}
                 </p>
               </section>
             </aside>

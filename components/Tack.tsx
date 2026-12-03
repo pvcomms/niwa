@@ -41,6 +41,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   claims: Claim[];
@@ -1244,7 +1245,7 @@ export default function Tack() {
                   {payload?.dir
                     ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                     : payload
-                      ? "fiction, like the rest of the specimen"
+                      ? NO_FOLDER
                       : ""}
                 </p>
                 {trouble && (
@@ -1581,7 +1582,9 @@ export default function Tack() {
                         className="hand text-[15px]"
                         style={{ color: "var(--faint)" }}
                       >
-                        places to go and look — yours, the garden's, or proposed
+                        {LITE
+                          ? "places to go and look"
+                          : "places to go and look — yours, the garden's, or proposed"}
                       </span>
                     </div>
                     {open.looks.length === 0 && (
@@ -1744,19 +1747,23 @@ export default function Tack() {
                           </Chip>
                         </div>
                         <div className="mt-4 flex flex-wrap items-center gap-2">
-                          <Chip
-                            onClick={() => void askGarden()}
-                            disabled={askingGarden}
-                          >
-                            {askingGarden ? "looking…" : "ask the garden"}
-                          </Chip>
-                          <Chip
-                            onClick={() => void askModel()}
-                            disabled={asking}
-                            accent={!asking}
-                          >
-                            {asking ? "asking…" : "ask what to look at"}
-                          </Chip>
+                          {!LITE && (
+                            <>
+                              <Chip
+                                onClick={() => void askGarden()}
+                                disabled={askingGarden}
+                              >
+                                {askingGarden ? "looking…" : "ask the garden"}
+                              </Chip>
+                              <Chip
+                                onClick={() => void askModel()}
+                                disabled={asking}
+                                accent={!asking}
+                              >
+                                {asking ? "asking…" : "ask what to look at"}
+                              </Chip>
+                            </>
+                          )}
                           {nProposed > 0 && (
                             <>
                               <Chip
@@ -1772,6 +1779,7 @@ export default function Tack() {
                             </>
                           )}
                           <span
+                            hidden={LITE}
                             className="hand text-[14.5px] leading-[1.3]"
                             style={{ color: "var(--faint)" }}
                           >
@@ -2180,7 +2188,7 @@ export default function Tack() {
                 >
                   {payload?.dir
                     ? `kept as ${open.slug || "…"}.md in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
-                    : "fiction, like the rest of the specimen"}
+                    : NO_FOLDER}
                 </p>
               </section>
             </aside>

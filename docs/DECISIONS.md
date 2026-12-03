@@ -856,3 +856,20 @@ half of the claim, coherence across rooms, into something the reader writes down
 keeps nothing, because a record across sittings would mostly measure memory of the twelve. The
 readings report points and counts, and a test forbids verdict words.
 
+---
+
+**2026-12-03 — The instruments ship a second way, as plain files with no garden behind them; what a reader writes on one is held in the page and nowhere else.**
+The ask was the instruments made lighter, with nothing of their owner in them, simple to
+understand and use, on a static site. Four decisions. First, a separate build and not a mode of
+the deployed garden. The stage holds only the views on the list, so the garden, the catalogue,
+the API and the snapshot are absent from the output by construction, and a second check reads the
+output for anything that should not be there. Second, the views are not forked. A sheet view talks
+to its route, so the lite build answers the route's calls in the page with the same validators;
+the alternative was seventeen edited copies that would drift. The cost is one wrapped `fetch`,
+in that build only. Third, a lite reader can write and keep within the page, where the deployed
+garden is read-only. With no server there is nothing to protect, and an instrument that cannot be
+tried is a picture of one. Nothing persists, because a page that kept sheets in the browser would
+be storing someone's beliefs where they did not ask it to. Fourth, the body face. The garden
+fetches General Sans from a font host when a page opens; the lite build may load nothing from
+anywhere else, so it sets Instrument Sans through `next/font`, which the build already uses for
+the other three faces and which ships the files with the pages. No new dependency.

@@ -47,6 +47,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = { traces: Trace[]; writable: boolean; dir: string | null };
 
@@ -1350,8 +1351,9 @@ export default function HalfSecond() {
                         letterSpacing: "0.02em",
                       }}
                     >
-                      one file in the vault: the events, the meters, the
-                      weights, your words
+                      {LITE
+                        ? "held on this page until you leave it: the events, the meters, the weights, your words"
+                        : "one file in the vault: the events, the meters, the weights, your words"}
                     </span>
                   </div>
                 )}
@@ -1548,7 +1550,7 @@ export default function HalfSecond() {
                 {payload?.dir
                   ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload
-                    ? "fiction, like the rest of the specimen"
+                    ? NO_FOLDER
                     : ""}
               </p>
             </section>

@@ -67,6 +67,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   musters: M[];
@@ -3187,7 +3188,8 @@ export default function Muster() {
                 the same pieces. It never places you in a quarter — you put
                 yourself there — and never says a move was too large or too
                 small. The room is a model with its rules written out; its
-                numbers are the garden&apos;s, not Askell&apos;s.
+                numbers are {LITE ? "this page's" : "the garden's"}, not
+                Askell&apos;s.
               </p>
               <p
                 className="meta mt-3"
@@ -3203,7 +3205,7 @@ export default function Muster() {
                 {payload?.dir
                   ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload
-                    ? "fiction, like the rest of the specimen"
+                    ? NO_FOLDER
                     : ""}
               </p>
             </section>

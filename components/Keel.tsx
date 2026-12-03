@@ -1433,13 +1433,17 @@ export default function Keel() {
                   </li>
                 ))}
               </ul>
-              <p
-                className="mt-3 text-[12px] leading-[1.55]"
-                style={{ color: "var(--faint)" }}
-              >
-                From the Center&apos;s instrument Stop Flowing,
-                github.com/pvcomms/stop-flowing.
-              </p>
+              {/* Not in the lite build. Tested on the env itself, not on LITE, so the build
+                  drops the words and not only the paragraph. */}
+              {process.env.NEXT_PUBLIC_NIWA_LITE !== "1" && (
+                <p
+                  className="mt-3 text-[12px] leading-[1.55]"
+                  style={{ color: "var(--faint)" }}
+                >
+                  From the Center&apos;s instrument Stop Flowing,
+                  github.com/pvcomms/stop-flowing.
+                </p>
+              )}
             </section>
           </aside>
         </div>

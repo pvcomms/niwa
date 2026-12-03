@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ThemeName } from "@/lib/palette";
+import { LITE } from "@/lib/lite";
 
 /**
  * The theme both views share. The layout's inline script has already painted
@@ -21,6 +22,8 @@ export function useTheme() {
   useEffect(() => {
     if (!known) return;
     document.documentElement.dataset.theme = theme;
+    // A lite page keeps nothing, the theme included.
+    if (LITE) return;
     try {
       localStorage.setItem("niwa-theme", theme);
     } catch {

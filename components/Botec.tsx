@@ -20,6 +20,7 @@ import {
 } from "@/lib/botec";
 import { dayWords } from "@/lib/fence";
 import { EXAMPLE_BOTEC } from "@/content/botec";
+import { LITE, NO_FOLDER, liteView } from "@/lib/lite";
 import Envelope from "./Envelope";
 import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
@@ -399,7 +400,9 @@ export default function Botec() {
                       : example
                         ? "an example — Fermi's piano tuners"
                         : "a new envelope"}
-                    {open.view && open.view !== "/botec" && (
+                    {open.view &&
+                      open.view !== "/botec" &&
+                      (!LITE || liteView(open.view)) && (
                       <>
                         {" · started at the "}
                         <Link
@@ -463,8 +466,9 @@ export default function Botec() {
                         letterSpacing: "0.02em",
                       }}
                     >
-                      ⌘↵ · one file in the vault; the draws are taken again from
-                      it each time
+                      {LITE
+                        ? "⌘↵ · held on this page until you leave it"
+                        : "⌘↵ · one file in the vault; the draws are taken again from it each time"}
                     </span>
                   </div>
                 )}
@@ -476,7 +480,7 @@ export default function Botec() {
                   >
                     <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
                       <Label>afterwards</Label>
-                      {writable && (
+                      {writable && !LITE && (
                         <Link
                           href={`/act?botec=${encodeURIComponent(open.slug)}`}
                           className="bt-link hand text-[16px]"
@@ -705,7 +709,7 @@ export default function Botec() {
                 {payload?.dir
                   ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload
-                    ? "fiction, like the rest of the specimen"
+                    ? NO_FOLDER
                     : ""}
               </p>
             </section>

@@ -43,6 +43,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   fences: F[];
@@ -1897,7 +1898,7 @@ export default function Fence() {
                 {payload?.dir
                   ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload
-                    ? "fiction, like the rest of the specimen"
+                    ? NO_FOLDER
                     : ""}
               </p>
             </section>

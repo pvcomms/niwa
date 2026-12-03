@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- The lite build (045): `scripts/build-lite.sh` exports seventeen instruments as plain files for
+  a static host (sieve, crowd, muster, botec, tack, slice, dialogue, mask, provenance, fence,
+  overview, oblique, voice, toll, unison, keel, half-second) with no garden, no API and no
+  snapshot. Each page says what the instrument is in five words and how to use it. A reader can
+  write, keep and take off sheets; they are held in the page and gone on reload.
+  `scripts/check-lite.mjs` refuses an export that holds a path, a name, a note id, garden data or
+  a load from another host.
 - The keel (044): a view, `/keel`, ported from the CAPP instrument Stop Flowing. Twelve positions
   answered 1–7 alone, then again inside a feed where one of each pair of topics comes with a poll
   and a top comment placed against the first answer; the other six are the control. The keel says

@@ -10,3 +10,6 @@ next-env.d.ts
 # committed. The public build's own tripwire audit guards the Vercel deploy;
 # this guards the repo.
 /data/
+
+# The lite instruments as built (scripts/build-lite.sh). Generated; the host site lays it in.
+/out-lite/

@@ -46,6 +46,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   steps: Step[];
@@ -1933,7 +1934,7 @@ export default function Overview() {
                 {payload?.dir
                   ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload
-                    ? "fiction, like the rest of the specimen"
+                    ? NO_FOLDER
                     : ""}
               </p>
             </section>

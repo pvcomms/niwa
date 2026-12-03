@@ -6139,3 +6139,39 @@ button.tl-coin:focus-visible,
   stroke-dasharray: 3 3;
   vector-effect: non-scaling-stroke;
 }
+
+
+/* ── the lite build ──────────────────────────────────────────────────────
+   The instruments alone, on another site's shelf (lib/lite.ts). Everything here hangs off
+   `html[data-lite]`, which only that build sets. */
+
+/* The body face is one the build carries: a lite page loads nothing from anywhere else. */
+html[data-lite] body {
+  --font-body: var(--font-instrument-sans), ui-sans-serif, sans-serif;
+}
+
+/* A view's own heading (the garden's name, the view's, its line) is put away, and the block
+   that held the switcher takes the row: the lite head on the left, the theme on the right. */
+html[data-lite] header.rise > div:first-child {
+  display: none;
+}
+html[data-lite] header.rise > div:last-child {
+  flex: 1 1 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lite-back {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lite-back:hover {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lite-back {
+    transition: none;
+  }
+}

@@ -195,6 +195,9 @@ niwa/
     palette.ts          both themes, for CSS and for three.js materials
     garden.test.ts      the regression net for link matching
     publish.test.ts     the regression net for what is allowed to cross over
+    lite.ts             the lite build's switch, where its pages hang, and what a sheet says when no folder is behind it
+    lite-store.ts       the lite build's answer to every /api/ call, in the page: the worked examples and the reader's sheets, in memory
+    lite.test.ts        the list is whole and names no garden; the in-page shelf keeps, numbers and drops as the stores do
   content/
     public.ts           the allowlist: which sites and concepts may appear publicly
     specimen.ts         Specimen A — the synthetic life the deployed chronology draws
@@ -222,6 +225,7 @@ niwa/
     canon.ts            Specimen A's two strands for the deployed view — one kept in the canon, one left out — and every word the sheet says
     panel.ts            every word of the panel: each marker's how and what it cannot see, the lead, the checks, the dating, what it leaves to you
     notice.ts           every word of the notice: what the garden is for, one way round it, each view's card, the keys, what it will not do
+    lite.ts             the lite build's list: which views ship as instruments, each one's five words and how to use it
   data/
     garden.json         BAKED public snapshot. generated. never edit
   scripts/
@@ -229,6 +233,8 @@ niwa/
     design-sheet.mts    renders docs/design/sketched.svg from lib/hand.ts, for Figma
     deploy-public.sh    re-bakes, audits the artefact, then deploys niwa-public
     deploy-private.sh   retained; the private deployment is deleted — see DECISIONS
+    build-lite.sh       stages only the lite views, exports them as plain files, audits the output, writes out-lite/
+    check-lite.mjs      reads a lite export and refuses it: a page not on the list, a path, a name, a note id, garden data, a load from another host
     NiwaApp.swift       the Mac app wrapper
     build-app.sh        builds /Applications/Niwa.app
     com.param.niwa.plist  LaunchAgent so the server is up when the app opens
@@ -658,11 +664,41 @@ Then `scripts/deploy-public.sh` audits the artefact on disk, not the code that p
 it refuses to ship if `stats.mode !== "public"` or if any private node kind is present. Two
 independent checks, deliberately redundant.
 
+## The lite build
+
+The instruments alone, for a host that runs no server. `content/lite.ts` is the list: seventeen
+views that need no garden, each with what it is in five words and how to use it.
+`scripts/build-lite.sh` copies `components/`, `lib/`, `content/`, the layout and only those
+views' pages into a scratch tree, so a view that is not on the list cannot reach the output.
+There is no `app/api`, no `proxy.ts`, no garden page and no baked snapshot in it.
+`NEXT_PUBLIC_NIWA_LITE=1` makes `next.config.ts` export static files under the base path
+`/instruments`. The stylesheet line that fetches the body face from a font host is left behind,
+and the lite pages set a face the build carries.
+
+A lite page runs the same view code, and a sheet view still asks `/api/<name>` for its sheets and
+sends each one back to be kept. `lib/lite-store.ts` answers those calls in the page:
+`installLiteStore()` wraps `window.fetch` for same-origin `/api/` paths, serves the worked
+examples a deployed garden serves, and holds what the reader sets down in memory, tidied by the
+same validator the route uses. Nothing is written and nothing leaves the page; a reload is a clean
+sheet. A model call or a link read gets a 404, and the controls that would make one are not drawn
+(`LITE`, from `lib/lite.ts`).
+
+`ViewSwitch` draws the lite head where the switcher would be: the way back to the list, the
+instrument's name, its five words and how to use it. `html[data-lite]` in `globals.css` puts each
+view's own heading away, so that is said once.
+
+`scripts/check-lite.mjs` then reads the files that would ship, as `deploy-public.sh` reads the
+snapshot. It refuses a page that is not on the list, an `api/` folder, a home path, a path the
+garden reads, a name, a memory note's id, the baked garden, and anything loaded from another
+host. The build writes `out-lite/` (gitignored) with `instruments.json` in it, the list the host
+draws its own index page from. The host must allow same-origin fetches under the base path,
+because the router loads each page's `.txt` payload that way.
+
 ## Invariants
 
 Local-only; the private deployment is deleted and stays deleted. Only the audited snapshot
 ships. Topology crosses the public seam, strings do not. Colour comes from `lib/palette.ts`.
-No disk cache.
+No disk cache. The lite build carries the instruments and no garden.
 
 ## Known sharp edges
 

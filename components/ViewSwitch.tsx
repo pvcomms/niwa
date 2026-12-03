@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import Sketch from "./Sketch";
+import { LITE, LITE_HOME, liteView } from "@/lib/lite";
+import { installLiteStore } from "@/lib/lite-store";
+
+// Every view loads this file, so in the lite build the in-page store is in place before any
+// of them mounts and asks for its sheets. Anywhere else it does nothing.
+installLiteStore();
 
 /**
  * The ways into the same garden: the whole drawn as a graph, listed, the
@@ -69,7 +75,46 @@ const VIEWS = [
 
 export type View = (typeof VIEWS)[number]["href"];
 
+/**
+ * What stands where the switcher would in the lite build. A lite page has no garden to walk,
+ * so there is one way out (back to the list) and, in the place and the shape of a view's own
+ * heading, the instrument's name, what it is in five words, and how to use it. The view's own
+ * heading is put away by globals.css (`html[data-lite]`), so this is said once.
+ */
+function LiteHead({ current }: { current: string }) {
+  const view = liteView(current);
+  return (
+    <div className="lite-head">
+      <a href={LITE_HOME} className="lite-back meta">
+        <span aria-hidden="true">←</span> instruments
+      </a>
+      {view && (
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+          <h1
+            className="display text-[40px] leading-none"
+            style={{ color: "var(--ink)" }}
+          >
+            {view.slug}
+          </h1>
+          <div>
+            <div className="meta" style={{ color: "var(--accent)" }}>
+              {view.five}
+            </div>
+            <p
+              className="hand mt-1 max-w-[34rem] text-[15.5px] leading-[1.3]"
+              style={{ color: "var(--muted)" }}
+            >
+              {view.how}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ViewSwitch({ current }: { current: View }) {
+  if (LITE) return <LiteHead current={current} />;
   return (
     <nav
       aria-label="Views"

@@ -34,6 +34,7 @@ import {
   type Went,
 } from "@/lib/provenance";
 import { KIND_LABEL } from "@/lib/palette";
+import { LITE } from "@/lib/lite";
 import {
   rand,
   ribbon,
@@ -542,7 +543,7 @@ export default function Provenance() {
             <div>
               <div className="meta flex gap-3">
                 <span style={{ color: "var(--accent)" }}>provenance · a claim</span>
-                {!specimen && (
+                {!specimen && !LITE && (
                   <Link href="/provenance/stones" className="gn-route" style={{ color: "var(--faint)" }}>
                     the stones
                   </Link>
@@ -1484,7 +1485,7 @@ export default function Provenance() {
                     className="search min-w-0 flex-1 px-2 py-1 text-[11.5px]"
                     style={{ fontFamily: "var(--font-mono)" }}
                   />
-                  {writable && (
+                  {writable && !LITE && (
                     <Chip
                       onClick={() => readOnce(chosen)}
                       disabled={!chosen.link.trim() || reading !== null}
@@ -1862,7 +1863,7 @@ export default function Provenance() {
             )}
 
             {/* ask the model on this machine */}
-            {d && (
+            {d && !LITE && (
               <section
                 className="panel sketched relative p-4"
                 style={{ borderRadius: 3 }}
@@ -2016,7 +2017,7 @@ export default function Provenance() {
             )}
 
             {/* the garden's evidence */}
-            {d && !specimen && (
+            {d && !specimen && !LITE && (
               <section
                 className="panel sketched relative p-4"
                 style={{ borderRadius: 3 }}
@@ -2153,9 +2154,10 @@ export default function Provenance() {
               chain is the hands you can name between the first saying and you,
               drawn solid where you read or saw and hollow where you did not;
               the wordings are compared as words, the census counts the usual
-              ones, and the interests are what you wrote about each hand. the
-              model is asked what to ask, never what to believe. a check settles
-              what it settles and nothing more.
+              ones, and the interests are what you wrote about each hand.{" "}
+              {!LITE &&
+                "the model is asked what to ask, never what to believe. "}
+              a check settles what it settles and nothing more.
               {payload?.dir ? ` files at ${shortHome(payload.dir)}.` : ""}
             </p>
             <p

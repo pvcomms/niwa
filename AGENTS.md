@@ -25,6 +25,7 @@ pnpm. Node 25 type-stripping is used for tests and scripts, so `.ts` runs direct
 pnpm test    # tsc --noEmit, then node --test on lib/**/*.test.ts — this is the proof
 pnpm dev     # 127.0.0.1:5050, localhost only, never 0.0.0.0
 pnpm build   # next build
+scripts/build-lite.sh   # the instruments alone, as plain files in out-lite/
 ```
 
 ## Invariants
@@ -47,6 +48,13 @@ text on the public side, it does not; say so.
 
 **`content/public.ts` is the allowlist.** Changing what the public garden contains means
 editing that file, not the builder.
+
+**The lite build is the instruments alone.** `scripts/build-lite.sh` exports the views named
+in `content/lite.ts` as plain files for a static host: no API, no garden, no snapshot. Then
+`scripts/check-lite.mjs` reads the output and refuses it if any file holds a home path, a name,
+a memory note's id, garden data or a load from another host. Changing what ships means editing
+`content/lite.ts`. Never weaken the check, and never put a view that reads the garden on the
+list. `out-lite/` is build output; do not edit it or commit it.
 
 **No cache on disk, no build step for the graph.** `/api/garden` re-reads and re-derives per
 request, memoised only against file mtimes. Do not add a cache layer to "fix" a slowness that

@@ -17,6 +17,7 @@ import { putOnDesk } from "./desk";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE } from "@/lib/lite";
 
 type Payload = {
   decks: Deck[];
@@ -217,6 +218,8 @@ export default function Oblique() {
     () =>
       t
         ? readings(t, { pool: pool.length, dealt: history.length, notes: notes.length })
+            // a lite page has no garden to deal and no margin to note in
+            .filter((r) => !LITE || !/\b(garden|margin)\b/.test(r))
         : [],
     [t, pool.length, history.length, notes.length],
   );
@@ -453,10 +456,10 @@ export default function Oblique() {
                   );
                 })}
               </div>
-              <div className="meta mt-4" style={{ color: "var(--faint)" }}>
+              <div hidden={LITE} className="meta mt-4" style={{ color: "var(--faint)" }}>
                 the garden deals
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div hidden={LITE} className="mt-2 flex flex-wrap gap-1.5">
                 {GARDEN_KINDS.map((k) => {
                   const n = t?.garden[k] ?? 0;
                   const on = !off.has(`garden:${k}`);
@@ -586,7 +589,9 @@ export default function Oblique() {
                 {payload?.dir
                   ? `decks kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
                   : payload && !payload.writable
-                    ? "a deployed garden deals the starter deck and its public stones; nothing is kept"
+                    ? LITE
+                      ? "the starter deck · nothing is kept"
+                      : "a deployed garden deals the starter deck and its public stones; nothing is kept"
                     : ""}
               </p>
             </section>

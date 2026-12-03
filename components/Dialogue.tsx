@@ -39,6 +39,7 @@ import DialogueForm from "./DialogueForm";
 import Sketch from "./Sketch";
 import ViewSwitch from "./ViewSwitch";
 import { useTheme } from "./useTheme";
+import { LITE, NO_FOLDER } from "@/lib/lite";
 
 type Payload = {
   dialogues: D[];
@@ -542,7 +543,7 @@ export default function Dialogue() {
                   {payload?.dir
                     ? `kept in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")} · your own questions go in questions.md there${payload.ownBank ? " (found)" : ""}`
                     : payload
-                      ? "fiction, like the rest of the specimen"
+                      ? NO_FOLDER
                       : ""}
                 </p>
               </section>
@@ -804,16 +805,18 @@ export default function Dialogue() {
                   )}
 
                   <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <Chip onClick={() => void askModel()} disabled={asking} accent={!asking}>
-                      {asking ? "asking…" : "ask what to ask"}
-                    </Chip>
+                    {!LITE && (
+                      <Chip onClick={() => void askModel()} disabled={asking} accent={!asking}>
+                        {asking ? "asking…" : "ask what to ask"}
+                      </Chip>
+                    )}
                     {nProposed > 0 && (
                       <>
                         <Chip onClick={() => keepNow(keepAll(open, true))}>keep all {nProposed}</Chip>
                         <Chip onClick={() => keepNow(keepAll(open, false))}>drop all</Chip>
                       </>
                     )}
-                    <span className="hand text-[14.5px] leading-[1.3]" style={{ color: "var(--faint)" }}>
+                    <span hidden={LITE} className="hand text-[14.5px] leading-[1.3]" style={{ color: "var(--faint)" }}>
                       {asking
                         ? `the model on this machine (${payload?.model ?? "local"}) is reading the dialogue`
                         : said ?? "the model on this machine proposes open questions and the assumptions it hears — it is never asked what is so"}
@@ -1080,7 +1083,7 @@ export default function Dialogue() {
                 <p className="meta mt-4" style={{ color: "var(--faint)", textTransform: "none" }}>
                   {payload?.dir
                     ? `kept as ${open.slug || "…"}.md in ${payload.dir.replace(/^\/Users\/[^/]+/, "~")}`
-                    : "fiction, like the rest of the specimen"}
+                    : NO_FOLDER}
                 </p>
               </section>
             </aside>
