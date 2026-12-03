@@ -1,6 +1,6 @@
 ---
 title: The lite build — the instruments alone, as plain files
-status: building
+status: shipped
 created: 2026-12-03
 ---
 
@@ -76,7 +76,13 @@ ls out-lite/api           # No such file or directory
       store (the address took its slug) with no garden or model control on the sheet; the botec's
       worked envelope links to the fence and to nothing outside the list; the oblique deals from
       the starter deck and says nothing of a garden; paper and sumi both drawn; 375px wide drawn.
-- [ ] the pages on the public host after it ships.
+- [x] 3 Dec 2026, on the public host after shipping the export built from 6b7cb13: the list and
+      all seventeen pages 200 three times each once the old container had drained; an unlisted
+      name, `/api/sieve` and `instruments.json` 404; the pages served with `connect-src 'self'` and
+      the rest of the site with `connect-src 'none'`; none of the seventeen pages holds a home
+      path, a name or a font host; in the browser the list, the sieve and the keel drawn with no
+      console errors, no request to another origin, no cookie and nothing in localStorage, and the
+      way back from an instrument lands on the list.
 
 ## Files
 
